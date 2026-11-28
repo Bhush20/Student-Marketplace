@@ -17,7 +17,7 @@ module.exports = function (req, res, next) {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_marketplace_key_123');
     req.user = decoded.user || decoded;
     next();
   } catch (err) {
