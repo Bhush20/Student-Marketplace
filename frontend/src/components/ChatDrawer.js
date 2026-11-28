@@ -8,7 +8,7 @@ import {
   MapPin
 } from 'lucide-react';
 
-const SOCKET_SERVER_URL = 'http://localhost:5000';
+const SOCKET_SERVER_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 const ChatDrawer = ({ 
   isOpen, 

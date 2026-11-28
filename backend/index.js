@@ -10,16 +10,26 @@ const Message = require('./models/Message');
 const app = express();
 const server = http.createServer(app);
 
-// Initialize Socket.io
+// <--- CHANGE 1: Allowed frontend URLs define kiye
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  process.env.CLIENT_URL
+].filter(Boolean);
+
+// <--- CHANGE 2: Socket.io mein '*' ki jagah allowedOrigins lagaya
 const io = new Server(server, {
   cors: {
-    origin: '*',
+    origin: allowedOrigins,
     methods: ['GET', 'POST']
-  }
+  } 
 });
 
-// Middleware
-app.use(cors());
+// <--- CHANGE 3: Express CORS mein bhi allowedOrigins lagaya
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
 app.use(express.json({ limit: '20mb' }));
 app.use(express.urlencoded({ limit: '20mb', extended: true }));
 
@@ -91,5 +101,5 @@ mongoose.connect(MONGO_URI)
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
-  console.log(` Student Marketplace Server is running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
